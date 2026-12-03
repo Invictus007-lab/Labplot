@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snell's Glass Slab — LabPlot</title>
+
+  <!-- Tailwind CSS with Forms & Container Queries plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#D97707',
+            'success': '#006A63',
+            'warning': '#B56100',
+            'grid-line': '#E1E1F2',
+            'light-primary': '#00288E',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1E40AF',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#006A63',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#99EFE5',
+            'light-on-secondary-container': '#003733',
+            'light-tertiary': '#532A00',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDCC3',
+            'light-on-tertiary-container': '#4D2600',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#410002',
+            'light-background': '#FBF8FF',
+            'light-on-background': '#1A1B22',
+            'light-surface': '#FBF8FF',
+            'light-surface-dim': '#DAD9E3',
+            'light-surface-bright': '#FBF8FF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F4F2FC',
+            'light-surface-container': '#EEEDF7',
+            'light-surface-container-high': '#E8E7F1',
+            'light-surface-container-highest': '#E3E1EB',
+            'light-on-surface': '#1A1B22',
+            'light-surface-variant': '#E1E1F2',
+            'light-on-surface-variant': '#444653',
+            'light-outline': '#757684',
+            'light-outline-variant': '#C4C5D5',
+            'light-inverse-surface': '#2F3037',
+            'light-inverse-on-surface': '#F1F0FA',
+            'light-inverse-primary': '#B8C4FF',
+            'dark-primary': '#B8C4FF',
+            'dark-on-primary': '#002584',
+            'dark-primary-container': '#1E40AF',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#80D5CB',
+            'dark-on-secondary': '#003733',
+            'dark-secondary-container': '#00504A',
+            'dark-on-secondary-container': '#9CF2E8',
+            'dark-tertiary': '#FFB77D',
+            'dark-on-tertiary': '#4D2600',
+            'dark-tertiary-container': '#743D00',
+            'dark-on-tertiary-container': '#FFDCC3',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#12131A',
+            'dark-on-background': '#E3E1EB',
+            'dark-surface': '#12131A',
+            'dark-surface-dim': '#12131A',
+            'dark-surface-bright': '#383940',
+            'dark-surface-container-lowest': '#0D0E14',
+            'dark-surface-container-low': '#1A1B22',
+            'dark-surface-container': '#1E1F26',
+            'dark-surface-container-high': '#282A31',
+            'dark-surface-container-highest': '#33343C',
+            'dark-on-surface': '#E3E1EB',
+            'dark-surface-variant': '#444653',
+            'dark-on-surface-variant': '#C4C5D5',
+            'dark-outline': '#8E909F',
+            'dark-outline-variant': '#444653',
+            'dark-inverse-surface': '#E3E1EB',
+            'dark-inverse-on-surface': '#2F3037',
+            'dark-inverse-primary': '#3755C3',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Red Hat Display"', 'sans-serif'],
+            'headline': ['"Red Hat Display"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+            'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts & Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Display:wght@600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    svg circle.draggable-point {
+      cursor: grab;
+      touch-action: none;
+    }
+    svg circle.draggable-point:active {
+      cursor: grabbing;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-screen max-w-[430px] mx-auto flex flex-col bg-light-surface dark:bg-dark-surface shadow-sm">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: EXPERIMENT LIBRARY (Opens First)                  -->
+    <!-- ========================================================= -->
+    <div id="library-view" class="flex-1 flex flex-col">
+      <!-- App Header (Destination Shell) -->
+      <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">analytics</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">LabPlot</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">College Physics Practicals</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">B.Sc. Lab</span>
+          <button type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-[20px]">dark_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg pb-12">
+        <!-- Search Input -->
+        <label class="flex flex-col gap-1.5 w-full">
+          <span class="sr-only">Find practical</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-outline dark:text-dark-outline text-[20px] pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-practicals" type="search" placeholder="Search Snell's law, Ohm's law, pendulum..." class="min-h-[44px] w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant pl-10 pr-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+          </div>
+        </label>
+
+        <!-- Category Filter Chips -->
+        <div id="category-chips" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+          <button type="button" data-cat="all" class="cat-chip min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md shrink-0 transition-colors">All</button>
+          <button type="button" data-cat="Optics" class="cat-chip min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors">Optics</button>
+          <button type="button" data-cat="Electricity" class="cat-chip min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors">Electricity</button>
+          <button type="button" data-cat="Mechanics" class="cat-chip min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors">Mechanics</button>
+        </div>
+
+        <!-- Recent Active Lab Banner -->
+        <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-light-secondary dark:text-dark-secondary">In progress</span>
+            <span id="resume-stats" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5 trials · n = 1.501</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="min-w-0">
+              <h2 id="resume-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">Snell's Glass Slab</h2>
+              <p id="resume-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Last reading: 45° / 28° (1.506)</p>
+            </div>
+            <button id="resume-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change shrink-0">
+              Resume
+            </button>
+          </div>
+        </section>
+
+        <!-- Practicals List -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Choose an experiment</h2>
+            <span id="visible-count" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">6 practicals</span>
+          </div>
+
+          <div id="practicals-list" class="flex flex-col gap-gutter-md"></div>
+
+          <!-- Empty search state -->
+          <div id="empty-search-state" class="hidden rounded-lg border border-dashed border-light-outline-variant dark:border-dark-outline-variant p-6 text-center">
+            <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">No matching practicals</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">Try searching for Snell, prism, Ohm, pendulum, lens, or spring.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: EXPERIMENT WORKSPACE (Opens on Card Click)        -->
+    <!-- ========================================================= -->
+    <div id="workspace-view" class="hidden flex-1 flex flex-col">
+      <!-- Sticky Contextual Header -->
+      <header class="sticky top-0 z-20 bg-light-surface/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <!-- Back to Library Button -->
+          <button id="back-to-library-btn" type="button" aria-label="Back to practicals" class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </button>
+          <div class="min-w-0">
+            <h1 id="ws-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">Snell's Glass Slab</h1>
+            <p id="ws-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Optics · n = sin i / sin r</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <!-- Dark Mode Toggle -->
+          <button type="button" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false" class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <span data-theme-icon class="material-symbols-outlined text-[20px]">dark_mode</span>
+          </button>
+
+          <!-- Reset Button -->
+          <button id="reset-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span>Reset</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- 1. Live Calculation Summary Card -->
+        <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="mean-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mean refractive index (n)</span>
+              <div class="flex items-baseline gap-gutter-sm flex-wrap">
+                <span id="mean-n-value" class="font-display text-display-lg-mobile text-light-secondary dark:text-dark-secondary tabular-nums">1.501</span>
+                <span id="error-badge" class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm tabular-nums">+0.1% vs 1.50</span>
+              </div>
+            </div>
+            <div class="text-right flex flex-col items-end gap-gutter-xs shrink-0">
+              <span id="slope-label-top" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Best-fit slope</span>
+              <span id="slope-value" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">1.502</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">Active trial</span>
+            <span id="formula-breakdown" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums text-right truncate">sin(45°) / sin(28°) = 0.707 / 0.469 = 1.506</span>
+          </div>
+        </section>
+
+        <!-- 1b. Quick 2-Column Direct Entry Box (e.g. i° / sin i | r° / sin r) -->
+        <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Quick entry box</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Enter angles directly — sin values &amp; graph auto-calculate</p>
+            </div>
+            <button id="quick-add-row-btn" type="button" class="inline-flex items-center justify-center gap-1 min-h-[36px] px-3 py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Row</span>
+            </button>
+          </div>
+
+          <div class="w-full overflow-hidden rounded-md border-2 border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <table class="w-full border-collapse table-fixed">
+              <thead>
+                <tr class="border-b-2 border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container-high">
+                  <th id="quick-th-y" scope="col" class="w-1/2 px-3 py-2.5 text-center font-headline text-title-md text-light-on-surface dark:text-dark-on-surface border-r-2 border-light-outline dark:border-dark-outline">sin i</th>
+                  <th id="quick-th-x" scope="col" class="w-1/2 px-3 py-2.5 text-center font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">sin r</th>
+                </tr>
+              </thead>
+              <tbody id="quick-entry-body" class="divide-y divide-light-outline dark:divide-dark-outline"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 2. Interactive Graph Card + Handmade Graph Overlay -->
+        <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="graph-title" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">sin i vs sin r graph</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Drag any point to adjust its reading</p>
+            </div>
+            <span id="active-point-pill" class="px-2.5 py-1 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-mono text-mono-sm tabular-nums shrink-0">T4: 45° / 28°</span>
+          </div>
+
+          <!-- Graph Container with Handmade Overlay Layer -->
+          <div class="relative w-full aspect-[4/3] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low overflow-hidden">
+            <!-- Handmade Graph Photo / Sample Paper Overlay -->
+            <div id="handmade-overlay-layer" class="hidden absolute inset-0 pointer-events-none z-0 flex items-center justify-center">
+              <img id="handmade-photo-img" src="" alt="Handmade lab graph overlay" class="w-full h-full object-contain hidden">
+              <!-- Built-in sample handmade paper graph for instant testing -->
+              <svg id="sample-handmade-svg" viewBox="0 0 320 240" class="w-full h-full">
+                <rect width="320" height="240" fill="#FDF8EC"></rect>
+                <g stroke="#D9C7A3" stroke-width="0.6" opacity="0.7">
+                  <line x1="40" y1="0" x2="40" y2="240"></line><line x1="80" y1="0" x2="80" y2="240"></line>
+                  <line x1="120" y1="0" x2="120" y2="240"></line><line x1="160" y1="0" x2="160" y2="240"></line>
+                  <line x1="200" y1="0" x2="200" y2="240"></line><line x1="240" y1="0" x2="240" y2="240"></line>
+                  <line x1="280" y1="0" x2="280" y2="240"></line>
+                  <line x1="0" y1="40" x2="320" y2="40"></line><line x1="0" y1="80" x2="320" y2="80"></line>
+                  <line x1="0" y1="120" x2="320" y2="120"></line><line x1="0" y1="160" x2="320" y2="160"></line>
+                  <line x1="0" y1="200" x2="320" y2="200"></line>
+                </g>
+                <path d="M 42 206 Q 150 132 252 62" fill="none" stroke="#4B5563" stroke-width="2" stroke-dasharray="4 2" opacity="0.75"></path>
+                <g stroke="#374151" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M 122 150 l 6 6 m 0 -6 l -6 6"></path>
+                  <path d="M 148 131 l 6 6 m 0 -6 l -6 6"></path>
+                  <path d="M 176 113 l 6 6 m 0 -6 l -6 6"></path>
+                  <path d="M 205 92 l 6 6 m 0 -6 l -6 6"></path>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Live Interactive SVG Plot -->
+            <svg id="snell-graph" viewBox="0 0 320 240" class="relative z-10 w-full h-full select-none">
+              <g id="grid-lines" stroke="#E1E1F2" stroke-width="1"></g>
+              <line id="axis-y" x1="42" y1="18" x2="42" y2="206" stroke="#444653" stroke-width="1.5"></line>
+              <line id="axis-x" x1="42" y1="206" x2="302" y2="206" stroke="#444653" stroke-width="1.5"></line>
+              <text id="label-x" x="172" y="232" text-anchor="middle" fill="#444653" font-size="11" font-family="Red Hat Mono, monospace">sin r (refracted)</text>
+              <text id="label-y" x="14" y="112" text-anchor="middle" fill="#444653" font-size="11" font-family="Red Hat Mono, monospace" transform="rotate(-90 14 112)">sin i (incident)</text>
+              <g id="axis-ticks" fill="#757684" font-size="9" font-family="Red Hat Mono, monospace"></g>
+              <line id="ideal-line" x1="42" y1="206" x2="260" y2="32" stroke="#C4C5D5" stroke-width="1.2"></line>
+              <line id="best-fit-line" x1="42" y1="206" x2="260" y2="30" stroke="#006A63" stroke-width="2" stroke-dasharray="5 3"></line>
+              <path id="curve-fit-path" d="" fill="none" stroke="#006A63" stroke-width="2" stroke-dasharray="5 3" class="hidden"></path>
+              <g id="graph-points"></g>
+            </svg>
+          </div>
+
+          <!-- Handmade Graph Overlay Controls -->
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[20px] shrink-0">layers</span>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap">Handmade overlay</span>
+              </div>
+              <button id="toggle-overlay-btn" type="button" aria-pressed="false" class="inline-flex items-center justify-center min-h-[36px] px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-primary dark:text-dark-primary hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change shrink-0">
+                <span id="toggle-overlay-label" class="whitespace-nowrap">Show</span>
+              </button>
+            </div>
+
+            <div id="overlay-controls" class="hidden flex flex-col gap-gutter-sm pt-1">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <label class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md cursor-pointer hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+                  <span>Upload sheet photo</span>
+                  <input id="photo-upload-input" type="file" accept="image/*" class="sr-only">
+                </label>
+                <button id="use-sample-btn" type="button" class="inline-flex items-center justify-center min-h-[40px] px-3 py-1.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition-colors duration-state-change">
+                  <span>Sample paper</span>
+                </button>
+              </div>
+              <label class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Overlay opacity</span>
+                  <span id="opacity-readout" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">45%</span>
+                </div>
+                <input id="opacity-slider" type="range" min="10" max="90" value="45" class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-light-primary dark:accent-dark-primary cursor-pointer">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Adjust Active Reading Card -->
+        <section class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Adjust active reading</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fine-tune values to match your lab plot</p>
+            </div>
+            <span id="active-n-pill" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums shrink-0">n = 1.506</span>
+          </header>
+
+          <!-- Numeric Inputs Row -->
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span id="label-input-a" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Angle i (°)</span>
+              <input id="input-a" type="number" inputmode="decimal" class="min-h-[44px] w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span id="label-input-b" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Angle r (°)</span>
+              <input id="input-b" type="number" inputmode="decimal" class="min-h-[44px] w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary">
+            </label>
+          </div>
+
+          <!-- Sliders for Instant Graph Matching -->
+          <div class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span id="label-slider-a" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Slide angle i°</span>
+                <span id="slider-a-val" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">45.0° (sin = 0.707)</span>
+              </div>
+              <input id="slider-a" type="range" class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-light-primary dark:accent-dark-primary cursor-pointer">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span id="label-slider-b" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Slide angle r°</span>
+                <span id="slider-b-val" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">28.0° (sin = 0.469)</span>
+              </div>
+              <input id="slider-b" type="range" class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high accent-accent cursor-pointer">
+            </label>
+          </div>
+
+          <footer class="flex items-center gap-gutter-sm pt-1">
+            <button id="add-reading-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add new reading</span>
+            </button>
+          </footer>
+        </section>
+
+        <!-- 4. Slope & Error Analysis Card -->
+        <section id="slope-error-card" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Slope &amp; error analysis</h2>
+              <p id="fit-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Linear fit through origin (y = m·x)</p>
+            </div>
+            <label class="flex items-center gap-1.5 shrink-0">
+              <span class="sr-only">Reference standard</span>
+              <select id="ref-material-select" aria-label="Reference standard" class="min-h-[36px] max-w-[165px] rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-1 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary"></select>
+            </label>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span id="analysis-slope-label" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Regression slope</span>
+              <span id="analysis-slope" class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">1.502</span>
+              <span id="analysis-r2" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">R² = 0.9994</span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Percentage error</span>
+              <span id="analysis-pct-error" class="font-mono text-mono-md text-light-secondary dark:text-dark-secondary tabular-nums">+0.13%</span>
+              <span id="analysis-abs-error" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Δn = 0.002</span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Std. deviation (σ)</span>
+              <span id="analysis-std-dev" class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">±0.008</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Across all trials</span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Largest residual</span>
+              <span id="analysis-outlier" class="font-mono text-mono-md text-light-tertiary dark:text-dark-tertiary tabular-nums">T5 (+0.011)</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Check on graph</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Observations Table -->
+        <section class="flex flex-col gap-gutter-sm pb-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Observation table</h2>
+            <span id="trial-count" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">5 trials</span>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-2.5 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">#</th>
+                  <th id="th-a" scope="col" class="px-2.5 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">i°</th>
+                  <th id="th-b" scope="col" class="px-2.5 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">r°</th>
+                  <th id="th-y" scope="col" class="px-2.5 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">sin i</th>
+                  <th id="th-x" scope="col" class="px-2.5 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">sin r</th>
+                  <th id="th-res" scope="col" class="px-2.5 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">n</th>
+                  <th scope="col" class="px-2 py-2.5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center sr-only">Delete</th>
+                </tr>
+              </thead>
+              <tbody id="observations-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const degToRad = d => (d * Math.PI) / 180;
+      const radToDeg = r => (r * 180) / Math.PI;
+      const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+      const trimZero = (n, d = 2) => n.toFixed(d).replace(/\.?0+$/, '');
+
+      // =========================================================
+      // MULTI-EXPERIMENT DEFINITIONS (5 College Physics Labs)
+      // =========================================================
+      const EXPERIMENTS = [
+        {
+          id: 'snell',
+          title: "Snell's Glass Slab",
+          category: 'Optics',
+          icon: 'lens_blur',
+          iconBg: 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container',
+          formulaShort: 'Optics · n = sin i / sin r',
+          description: 'Enter angles i° and r° to compute refractive index, plot sin i vs sin r, and overlay your handmade sheet.',
+          search: 'snell glass slab refraction sin i sin r optics refractive index',
+          metricLabel: 'Mean refractive index (n)',
+          slopeLabelTop: 'Best-fit slope',
+          analysisSlopeLabel: 'Regression slope',
+          fitSubtitle: 'Linear fit through origin (y = n·x)',
+          metricSymbol: 'n',
+          unit: '',
+          decimals: 3,
+          graphTitle: 'sin i vs sin r graph',
+          xAxisLabel: 'sin r (refracted)',
+          yAxisLabel: 'sin i (incident)',
+          maxX: 0.8,
+          maxY: 1.0,
+          xTicks: [0.2, 0.4, 0.6, 0.8],
+          yTicks: [0.2, 0.4, 0.6, 0.8, 1.0],
+          paramA: { label: 'Angle i (°)', sliderLabel: 'Slide angle i°', short: 'i°', unit: '°', min: 0.1, max: 89.5, sliderMin: 1, sliderMax: 85, step: 0.5, decimals: 1 },
+          paramB: { label: 'Angle r (°)', sliderLabel: 'Slide angle r°', short: 'r°', unit: '°', min: 0.1, max: 89.5, sliderMin: 1, sliderMax: 85, step: 0.5, decimals: 1 },
+          colY: 'sin i',
+          colX: 'sin r',
+          colRes: 'n',
+          references: [
+            { label: 'Crown glass (1.50)', value: 1.500 },
+            { label: 'Flint glass (1.62)', value: 1.620 },
+            { label: 'Acrylic (1.49)', value: 1.490 },
+            { label: 'Water (1.33)', value: 1.333 }
+          ],
+          defaultTrials: [
+            { a: 30, b: 19.5 },
+            { a: 35, b: 22.5 },
+            { a: 40, b: 25.5 },
+            { a: 45, b: 28.0 },
+            { a: 50, b: 30.5 }
+          ],
+          defaultActive: 3,
+          compute: t => {
+            const y = Math.sin(degToRad(t.a));
+            const x = Math.max(0.0001, Math.sin(degToRad(t.b)));
+            return { x, y, val: y / x };
+          },
+          fromPlot: (x, y) => ({
+            a: Math.round(radToDeg(Math.asin(clamp(y, 0.01, 0.995))) * 2) / 2,
+            b: Math.round(radToDeg(Math.asin(clamp(x, 0.01, 0.795))) * 2) / 2
+          }),
+          slopeToMetric: s => s,
+          metricToSlope: m => m,
+          formatSliderA: (t, c) => `${t.a.toFixed(1)}° (sin = ${c.y.toFixed(3)})`,
+          formatSliderB: (t, c) => `${t.b.toFixed(1)}° (sin = ${c.x.toFixed(3)})`,
+          formatFormula: (t, c) => `sin(${trimZero(t.a, 1)}°) / sin(${trimZero(t.b, 1)}°) = ${c.y.toFixed(3)} / ${c.x.toFixed(3)} = ${c.val.toFixed(3)}`,
+          nextTrial: (last, refVal) => {
+            const nextA = clamp(last.a + 5, 10, 75);
+            const nextB = Math.round(radToDeg(Math.asin(clamp(Math.sin(degToRad(nextA)) / refVal, 0.05, 0.95))) * 2) / 2;
+            return { a: nextA, b: nextB };
+          }
+        },
+        {
+          id: 'prism',
+          plotMode: 'curve',
+          title: 'Glass Prism Deviation',
+          category: 'Optics',
+          icon: 'change_history',
+          iconBg: 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container',
+          formulaShort: 'Optics · n = sin((A+δm)/2) / sin(A/2)',
+          description: 'Plot angle of deviation δ vs incidence i for a 60° prism, locate minimum deviation δm, and compute refractive index n.',
+          search: 'prism glass deviation minimum angle incidence refraction optics i d dm',
+          metricLabel: 'Refractive index (n from δm)',
+          slopeLabelTop: 'Min. deviation (δm)',
+          analysisSlopeLabel: 'Min. deviation δm',
+          fitSubtitle: 'i–δ deviation curve (A = 60° equilateral prism)',
+          metricSymbol: 'n',
+          unit: '',
+          decimals: 3,
+          graphTitle: 'Deviation δ vs Incidence i',
+          xAxisLabel: 'Incidence angle i (°)',
+          yAxisLabel: 'Deviation angle δ (°)',
+          minX: 0,
+          maxX: 80,
+          minY: 0,
+          maxY: 70,
+          xTicks: [20, 40, 60, 80],
+          yTicks: [15, 30, 45, 60],
+          paramA: { label: 'Incidence i (°)', sliderLabel: 'Slide incidence i°', short: 'i°', unit: '°', min: 0.1, max: 89.5, sliderMin: 1, sliderMax: 80, step: 0.5, decimals: 1 },
+          paramB: { label: 'Deviation δ (°)', sliderLabel: 'Slide deviation δ°', short: 'δ°', unit: '°', min: 0.1, max: 89.5, sliderMin: 1, sliderMax: 70, step: 0.1, decimals: 1 },
+          colY: 'δ°',
+          colX: 'i°',
+          colRes: 'n',
+          references: [
+            { label: 'Crown glass (1.50)', value: 1.500 },
+            { label: 'Flint glass (1.62)', value: 1.620 },
+            { label: 'Acrylic (1.49)', value: 1.490 }
+          ],
+          defaultTrials: [
+            { a: 35.0, b: 41.0 },
+            { a: 40.0, b: 38.5 },
+            { a: 48.5, b: 37.2 },
+            { a: 55.0, b: 37.8 },
+            { a: 60.0, b: 39.0 }
+          ],
+          defaultActive: 2,
+          compute: t => {
+            const x = t.a;
+            const y = t.b;
+            const val = Math.sin(degToRad((60 + y) / 2)) / Math.sin(degToRad(30));
+            return { x, y, val };
+          },
+          fromPlot: (x, y) => ({
+            a: Math.round(clamp(x, 0.5, 80) * 2) / 2,
+            b: Math.round(clamp(y, 0.5, 70) * 10) / 10
+          }),
+          slopeToMetric: s => s,
+          metricToSlope: m => m,
+          formatSliderA: t => `${t.a.toFixed(1)}°`,
+          formatSliderB: (t, c) => `${t.b.toFixed(1)}° (n = ${c.val.toFixed(3)})`,
+          formatFormula: (t, c) => `sin((60°+${trimZero(t.b, 1)}°)/2) / sin(30°) = ${c.val.toFixed(3)}`,
+          nextTrial: (last, refVal) => {
+            const nextA = clamp(last.a + 3, 33, 63);
+            const r1 = radToDeg(Math.asin(clamp(Math.sin(degToRad(nextA)) / refVal, 0.05, 0.99)));
+            const r2 = 60 - r1;
+            const sinE = clamp(refVal * Math.sin(degToRad(r2)), 0.05, 0.99);
+            const e = radToDeg(Math.asin(sinE));
+            const nextB = clamp(Math.round((nextA + e - 60) * 10) / 10, 31, 54);
+            return { a: nextA, b: nextB };
+          }
+        },
+        {
+          id: 'ohm',
+          title: "Ohm's Law",
+          category: 'Electricity',
+          icon: 'bolt',
+          iconBg: 'bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container',
+          formulaShort: 'Electricity · R = V / I',
+          description: 'Plot voltmeter vs ammeter readings and find unknown wire resistance from the V–I slope.',
+          search: 'ohm law voltage current resistance v i electricity voltmeter ammeter',
+          metricLabel: 'Mean resistance (R)',
+          slopeLabelTop: 'Best-fit R',
+          analysisSlopeLabel: 'Slope (R)',
+          fitSubtitle: 'Linear fit through origin (V = R·I)',
+          metricSymbol: 'R',
+          unit: ' Ω',
+          decimals: 2,
+          graphTitle: 'V vs I graph',
+          xAxisLabel: 'Current I (A)',
+          yAxisLabel: 'Voltage V (V)',
+          maxX: 1.0,
+          maxY: 12.0,
+          xTicks: [0.2, 0.4, 0.6, 0.8, 1.0],
+          yTicks: [2, 4, 6, 8, 10, 12],
+          paramA: { label: 'Voltage V (V)', sliderLabel: 'Slide voltage V', short: 'V', unit: 'V', min: 0.01, max: 12, sliderMin: 0.5, sliderMax: 11, step: 0.1, decimals: 1 },
+          paramB: { label: 'Current I (A)', sliderLabel: 'Slide current I', short: 'I', unit: 'A', min: 0.01, max: 1.0, sliderMin: 0.05, sliderMax: 0.98, step: 0.02, decimals: 2 },
+          colY: 'V (V)',
+          colX: 'I (A)',
+          colRes: 'R (Ω)',
+          references: [
+            { label: '10 Ω Nichrome', value: 10.0 },
+            { label: '5 Ω Wire coil', value: 5.0 },
+            { label: '15 Ω Resistor', value: 15.0 },
+            { label: '8.2 Ω Standard', value: 8.2 }
+          ],
+          defaultTrials: [
+            { a: 2.0, b: 0.20 },
+            { a: 4.1, b: 0.40 },
+            { a: 6.0, b: 0.60 },
+            { a: 8.1, b: 0.80 },
+            { a: 9.9, b: 0.98 }
+          ],
+          defaultActive: 2,
+          compute: t => ({ x: t.b, y: t.a, val: t.a / t.b }),
+          fromPlot: (x, y) => ({
+            a: Math.round(clamp(y, 0.5, 11.8) * 10) / 10,
+            b: Math.round(clamp(x, 0.08, 0.98) * 50) / 50
+          }),
+          slopeToMetric: s => s,
+          metricToSlope: m => m,
+          formatSliderA: t => `${t.a.toFixed(1)} V`,
+          formatSliderB: t => `${t.b.toFixed(2)} A`,
+          formatFormula: (t, c) => `${t.a.toFixed(1)} V / ${t.b.toFixed(2)} A = ${c.val.toFixed(2)} Ω`,
+          nextTrial: (last, refVal) => {
+            const nextB = clamp(Math.round((last.b + 0.1) * 50) / 50, 0.1, 0.98);
+            const nextA = clamp(Math.round(nextB * refVal * 10) / 10, 0.5, 11.8);
+            return { a: nextA, b: nextB };
+          }
+        },
+        {
+          id: 'pendulum',
+          title: 'Simple Pendulum',
+          category: 'Mechanics',
+          icon: 'timer',
+          iconBg: 'bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary',
+          formulaShort: 'Mechanics · g = 4π²L / T²',
+          description: 'Record oscillation period T for lengths L, plot T² vs L, and calculate gravitational acceleration g.',
+          search: 'simple pendulum gravity g t2 l mechanics oscillation period',
+          metricLabel: 'Mean gravity (g)',
+          slopeLabelTop: 'Slope-derived g',
+          analysisSlopeLabel: 'Derived g (4π²/m)',
+          fitSubtitle: 'Linear fit through origin (T² = (4π²/g)·L)',
+          metricSymbol: 'g',
+          unit: ' m/s²',
+          decimals: 2,
+          graphTitle: 'T² vs L graph',
+          xAxisLabel: 'Length L (m)',
+          yAxisLabel: 'Period² T² (s²)',
+          maxX: 1.2,
+          maxY: 5.0,
+          xTicks: [0.3, 0.6, 0.9, 1.2],
+          yTicks: [1, 2, 3, 4, 5],
+          paramA: { label: 'Period T (s)', sliderLabel: 'Slide period T', short: 'T', unit: 's', min: 0.1, max: 2.2, sliderMin: 0.5, sliderMax: 2.18, step: 0.01, decimals: 2 },
+          paramB: { label: 'Length L (m)', sliderLabel: 'Slide length L', short: 'L', unit: 'm', min: 0.05, max: 1.2, sliderMin: 0.1, sliderMax: 1.15, step: 0.05, decimals: 2 },
+          colY: 'T²',
+          colX: 'L',
+          colRes: 'g',
+          references: [
+            { label: 'Standard (9.81)', value: 9.81 },
+            { label: 'Guwahati (9.79)', value: 9.79 },
+            { label: 'Equator (9.78)', value: 9.78 },
+            { label: 'Poles (9.83)', value: 9.83 }
+          ],
+          defaultTrials: [
+            { a: 1.27, b: 0.40 },
+            { a: 1.55, b: 0.60 },
+            { a: 1.79, b: 0.80 },
+            { a: 2.01, b: 1.00 },
+            { a: 2.11, b: 1.10 }
+          ],
+          defaultActive: 3,
+          compute: t => {
+            const x = t.b;
+            const y = t.a * t.a;
+            const val = (4 * Math.PI * Math.PI * x) / y;
+            return { x, y, val };
+          },
+          fromPlot: (x, y) => ({
+            a: Math.round(Math.sqrt(clamp(y, 0.5, 4.8)) * 100) / 100,
+            b: Math.round(clamp(x, 0.2, 1.15) * 20) / 20
+          }),
+          slopeToMetric: s => (4 * Math.PI * Math.PI) / s,
+          metricToSlope: g => (4 * Math.PI * Math.PI) / g,
+          formatSliderA: (t, c) => `${t.a.toFixed(2)} s (T² = ${c.y.toFixed(2)})`,
+          formatSliderB: t => `${t.b.toFixed(2)} m`,
+          formatFormula: (t, c) => `4π²(${t.b.toFixed(2)}) / ${c.y.toFixed(2)} = ${c.val.toFixed(2)} m/s²`,
+          nextTrial: (last, refVal) => {
+            const nextB = clamp(Math.round((last.b + 0.1) * 20) / 20, 0.25, 1.15);
+            const nextA = Math.round(2 * Math.PI * Math.sqrt(nextB / refVal) * 100) / 100;
+            return { a: nextA, b: nextB };
+          }
+        },
+        {
+          id: 'lens',
+          title: 'Convex Lens Focal Length',
+          category: 'Optics',
+          icon: 'center_focus_strong',
+          iconBg: 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container',
+          formulaShort: 'Optics · f = u·v / (u + v)',
+          description: 'Enter object distance u and image distance v, plot u·v vs (u + v) to obtain focal length f.',
+          search: 'convex lens focal length optics u v object image distance',
+          metricLabel: 'Mean focal length (f)',
+          slopeLabelTop: 'Best-fit f',
+          analysisSlopeLabel: 'Slope (f)',
+          fitSubtitle: 'Linear fit through origin (u·v = f·(u+v))',
+          metricSymbol: 'f',
+          unit: ' cm',
+          decimals: 2,
+          graphTitle: 'u·v vs (u + v) graph',
+          xAxisLabel: 'u + v (cm)',
+          yAxisLabel: 'u · v (cm²)',
+          maxX: 100,
+          maxY: 1600,
+          xTicks: [20, 40, 60, 80, 100],
+          yTicks: [400, 800, 1200, 1600],
+          paramA: { label: 'Object u (cm)', sliderLabel: 'Slide object u', short: 'u', unit: 'cm', min: 1, max: 60, sliderMin: 5, sliderMax: 55, step: 0.5, decimals: 1 },
+          paramB: { label: 'Image v (cm)', sliderLabel: 'Slide image v', short: 'v', unit: 'cm', min: 1, max: 60, sliderMin: 5, sliderMax: 55, step: 0.5, decimals: 1 },
+          colY: 'u·v',
+          colX: 'u+v',
+          colRes: 'f',
+          references: [
+            { label: '15 cm Lens', value: 15.0 },
+            { label: '10 cm Lens', value: 10.0 },
+            { label: '20 cm Lens', value: 20.0 }
+          ],
+          defaultTrials: [
+            { a: 25, b: 37.5 },
+            { a: 30, b: 30.0 },
+            { a: 35, b: 26.5 },
+            { a: 40, b: 24.0 },
+            { a: 45, b: 22.5 }
+          ],
+          defaultActive: 1,
+          compute: t => {
+            const x = t.a + t.b;
+            const y = t.a * t.b;
+            return { x, y, val: y / x };
+          },
+          fromPlot: (x, y) => {
+            const sum = clamp(x, 40, 96);
+            const maxProd = (sum * sum) / 4;
+            const prod = clamp(y, 320, maxProd - 1);
+            const disc = Math.sqrt(Math.max(0, sum * sum - 4 * prod));
+            const a = clamp(Math.round(((sum + disc) / 2) * 2) / 2, 18, 60);
+            const b = clamp(Math.round(((sum - disc) / 2) * 2) / 2, 18, 60);
+            return { a, b };
+          },
+          slopeToMetric: s => s,
+          metricToSlope: m => m,
+          formatSliderA: t => `${t.a.toFixed(1)} cm`,
+          formatSliderB: t => `${t.b.toFixed(1)} cm`,
+          formatFormula: (t, c) => `(${trimZero(t.a, 1)}×${trimZero(t.b, 1)}) / ${trimZero(c.x, 1)} = ${c.val.toFixed(2)} cm`,
+          nextTrial: (last, refVal) => {
+            const nextA = clamp(last.a + 5, 22, 55);
+            const nextB = clamp(Math.round(((nextA * refVal) / Math.max(1, nextA - refVal)) * 2) / 2, 18, 60);
+            return { a: nextA, b: nextB };
+          }
+        },
+        {
+          id: 'hooke',
+          title: "Hooke's Law Spring",
+          category: 'Mechanics',
+          icon: 'height',
+          iconBg: 'bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container',
+          formulaShort: 'Mechanics · k = F / x',
+          description: 'Measure helical spring extension x under load F and determine spring constant k from the F–x slope.',
+          search: 'hooke law spring constant force extension mechanics mass',
+          metricLabel: 'Spring constant (k)',
+          slopeLabelTop: 'Best-fit k',
+          analysisSlopeLabel: 'Slope (k)',
+          fitSubtitle: 'Linear fit through origin (F = k·x)',
+          metricSymbol: 'k',
+          unit: ' N/m',
+          decimals: 1,
+          graphTitle: 'Force F vs Extension x',
+          xAxisLabel: 'Extension x (m)',
+          yAxisLabel: 'Force F (N)',
+          maxX: 0.25,
+          maxY: 12.0,
+          xTicks: [0.05, 0.10, 0.15, 0.20, 0.25],
+          yTicks: [3, 6, 9, 12],
+          paramA: { label: 'Force F (N)', sliderLabel: 'Slide force F', short: 'F', unit: 'N', min: 0.1, max: 12.0, sliderMin: 0.5, sliderMax: 11.5, step: 0.5, decimals: 1 },
+          paramB: { label: 'Extension x (m)', sliderLabel: 'Slide extension x', short: 'x', unit: 'm', min: 0.001, max: 0.24, sliderMin: 0.01, sliderMax: 0.23, step: 0.005, decimals: 3 },
+          colY: 'F (N)',
+          colX: 'x (m)',
+          colRes: 'k',
+          references: [
+            { label: '50 N/m Spring', value: 50.0 },
+            { label: '25 N/m Soft', value: 25.0 },
+            { label: '75 N/m Stiff', value: 75.0 }
+          ],
+          defaultTrials: [
+            { a: 2.0, b: 0.040 },
+            { a: 4.0, b: 0.081 },
+            { a: 6.0, b: 0.119 },
+            { a: 8.0, b: 0.161 },
+            { a: 10.0, b: 0.200 }
+          ],
+          defaultActive: 2,
+          compute: t => ({ x: t.b, y: t.a, val: t.a / t.b }),
+          fromPlot: (x, y) => ({
+            a: Math.round(clamp(y, 0.5, 11.8) * 2) / 2,
+            b: Math.round(clamp(x, 0.02, 0.24) * 200) / 200
+          }),
+          slopeToMetric: s => s,
+          metricToSlope: m => m,
+          formatSliderA: t => `${t.a.toFixed(1)} N`,
+          formatSliderB: t => `${t.b.toFixed(3)} m`,
+          formatFormula: (t, c) => `${t.a.toFixed(1)} N / ${t.b.toFixed(3)} m = ${c.val.toFixed(1)} N/m`,
+          nextTrial: (last, refVal) => {
+            const nextA = clamp(last.a + 1.5, 1.0, 11.5);
+            const nextB = clamp(Math.round((nextA / refVal) * 200) / 200, 0.02, 0.24);
+            return { a: nextA, b: nextB };
+          }
+        }
+      ];
+
+      // Per-experiment persistent state in memory
+      const expState = {};
+      EXPERIMENTS.forEach(exp => {
+        expState[exp.id] = {
+          trials: exp.defaultTrials.map(t => ({ ...t })),
+          activeIndex: exp.defaultActive,
+          refValue: exp.references[0].value
+        };
+      });
+
+      let currentExpId = 'snell';
+      let currentCategory = 'all';
+      let draggingIndex = null;
+
+      // SVG plot bounds
+      const X0 = 42, X1 = 302, Y0 = 206, Y1 = 18;
+
+      // Views & Library DOM
+      const libraryView = document.getElementById('library-view');
+      const workspaceView = document.getElementById('workspace-view');
+      const searchInput = document.getElementById('search-practicals');
+      const catChips = document.querySelectorAll('.cat-chip');
+      const practicalsList = document.getElementById('practicals-list');
+      const visibleCountEl = document.getElementById('visible-count');
+      const emptySearchState = document.getElementById('empty-search-state');
+      const resumeStatsEl = document.getElementById('resume-stats');
+      const resumeTitleEl = document.getElementById('resume-title');
+      const resumeSubtitleEl = document.getElementById('resume-subtitle');
+      const resumeBtn = document.getElementById('resume-btn');
+      const backBtn = document.getElementById('back-to-library-btn');
+
+      // Workspace DOM
+      const wsTitle = document.getElementById('ws-title');
+      const wsSubtitle = document.getElementById('ws-subtitle');
+      const meanLabel = document.getElementById('mean-label');
+      const slopeLabelTop = document.getElementById('slope-label-top');
+      const analysisSlopeLabel = document.getElementById('analysis-slope-label');
+      const fitSubtitle = document.getElementById('fit-subtitle');
+      const graphTitle = document.getElementById('graph-title');
+      const gridEl = document.getElementById('grid-lines');
+      const ticksEl = document.getElementById('axis-ticks');
+      const axisX = document.getElementById('axis-x');
+      const axisY = document.getElementById('axis-y');
+      const labelX = document.getElementById('label-x');
+      const labelY = document.getElementById('label-y');
+
+      const labelInputA = document.getElementById('label-input-a');
+      const labelInputB = document.getElementById('label-input-b');
+      const labelSliderA = document.getElementById('label-slider-a');
+      const labelSliderB = document.getElementById('label-slider-b');
+      const inputA = document.getElementById('input-a');
+      const inputB = document.getElementById('input-b');
+      const sliderA = document.getElementById('slider-a');
+      const sliderB = document.getElementById('slider-b');
+      const sliderAVal = document.getElementById('slider-a-val');
+      const sliderBVal = document.getElementById('slider-b-val');
+
+      const meanNEl = document.getElementById('mean-n-value');
+      const errorBadgeEl = document.getElementById('error-badge');
+      const slopeEl = document.getElementById('slope-value');
+      const formulaEl = document.getElementById('formula-breakdown');
+      const activePointPill = document.getElementById('active-point-pill');
+      const activeNPill = document.getElementById('active-n-pill');
+      const obsBody = document.getElementById('observations-body');
+      const trialCountEl = document.getElementById('trial-count');
+      const pointsGroup = document.getElementById('graph-points');
+      const bestFitLine = document.getElementById('best-fit-line');
+      const curveFitPath = document.getElementById('curve-fit-path');
+      const idealLine = document.getElementById('ideal-line');
+      const svgEl = document.getElementById('snell-graph');
+      const refSelect = document.getElementById('ref-material-select');
+      const analysisSlopeEl = document.getElementById('analysis-slope');
+      const analysisR2El = document.getElementById('analysis-r2');
+      const analysisPctErrorEl = document.getElementById('analysis-pct-error');
+      const analysisAbsErrorEl = document.getElementById('analysis-abs-error');
+      const analysisStdDevEl = document.getElementById('analysis-std-dev');
+      const analysisOutlierEl = document.getElementById('analysis-outlier');
+      const thA = document.getElementById('th-a');
+      const thB = document.getElementById('th-b');
+      const thY = document.getElementById('th-y');
+      const thX = document.getElementById('th-x');
+      const thRes = document.getElementById('th-res');
+      const quickThY = document.getElementById('quick-th-y');
+      const quickThX = document.getElementById('quick-th-x');
+      const quickEntryBody = document.getElementById('quick-entry-body');
+      const quickAddRowBtn = document.getElementById('quick-add-row-btn');
+
+      const getExp = id => EXPERIMENTS.find(e => e.id === id) || EXPERIMENTS[0];
+
+      // =========================================================
+      // THEME SYNC (Both Library & Workspace Headers)
+      // =========================================================
+      const themeToggleBtns = document.querySelectorAll('[data-theme-toggle]');
+      const themeIcons = document.querySelectorAll('[data-theme-icon]');
+
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeToggleBtns.forEach(btn => btn.setAttribute('aria-pressed', String(isDark)));
+        themeIcons.forEach(icon => { icon.textContent = isDark ? 'light_mode' : 'dark_mode'; });
+
+        gridEl.setAttribute('stroke', isDark ? '#282A31' : '#E1E1F2');
+        axisX.setAttribute('stroke', isDark ? '#C4C5D5' : '#444653');
+        axisY.setAttribute('stroke', isDark ? '#C4C5D5' : '#444653');
+        labelX.setAttribute('fill', isDark ? '#C4C5D5' : '#444653');
+        labelY.setAttribute('fill', isDark ? '#C4C5D5' : '#444653');
+        ticksEl.setAttribute('fill', isDark ? '#8E909F' : '#757684');
+        bestFitLine.setAttribute('stroke', isDark ? '#80D5CB' : '#006A63');
+        curveFitPath.setAttribute('stroke', isDark ? '#80D5CB' : '#006A63');
+        idealLine.setAttribute('stroke', isDark ? '#444653' : '#C4C5D5');
+      }
+
+      try {
+        if (localStorage.getItem('labplot-theme') === 'dark') {
+          applyTheme(true);
+        }
+      } catch (e) {}
+
+      themeToggleBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nextDark = !document.documentElement.classList.contains('dark');
+          applyTheme(nextDark);
+          try {
+            localStorage.setItem('labplot-theme', nextDark ? 'dark' : 'light');
+          } catch (e) {}
+          if (!workspaceView.classList.contains('hidden')) {
+            renderWorkspace();
+          }
+        });
+      });
+
+      // =========================================================
+      // NAVIGATION: LIBRARY <-> WORKSPACE
+      // =========================================================
+      function openWorkspace(expId) {
+        currentExpId = expId;
+        const exp = getExp(expId);
+        const state = expState[expId];
+
+        // Configure headers, labels, inputs & reference dropdown
+        wsTitle.textContent = exp.title;
+        wsSubtitle.textContent = exp.formulaShort;
+        meanLabel.textContent = exp.metricLabel;
+        slopeLabelTop.textContent = exp.slopeLabelTop;
+        analysisSlopeLabel.textContent = exp.analysisSlopeLabel;
+        fitSubtitle.textContent = exp.fitSubtitle;
+        graphTitle.textContent = exp.graphTitle;
+        labelX.textContent = exp.xAxisLabel;
+        labelY.textContent = exp.yAxisLabel;
+
+        labelInputA.textContent = exp.paramA.label;
+        labelInputB.textContent = exp.paramB.label;
+        labelSliderA.textContent = exp.paramA.sliderLabel;
+        labelSliderB.textContent = exp.paramB.sliderLabel;
+
+        inputA.min = exp.paramA.min; inputA.max = exp.paramA.max; inputA.step = exp.paramA.step;
+        inputB.min = exp.paramB.min; inputB.max = exp.paramB.max; inputB.step = exp.paramB.step;
+        sliderA.min = exp.paramA.sliderMin; sliderA.max = exp.paramA.sliderMax; sliderA.step = exp.paramA.step;
+        sliderB.min = exp.paramB.sliderMin; sliderB.max = exp.paramB.sliderMax; sliderB.step = exp.paramB.step;
+
+        thA.textContent = exp.paramA.short;
+        thB.textContent = exp.paramB.short;
+        thY.textContent = exp.colY;
+        thX.textContent = exp.colX;
+        thRes.textContent = exp.colRes;
+        const quickHeaders = getQuickHeaders(exp);
+        quickThY.textContent = quickHeaders.left;
+        quickThX.textContent = quickHeaders.right;
+        quickEntryBody.dataset.expId = '';
+
+        refSelect.innerHTML = exp.references.map(r =>
+          `<option value="${r.value}" ${r.value === state.refValue ? 'selected' : ''}>${r.label}</option>`
+        ).join('');
+
+        buildGridForExp(exp);
+
+        libraryView.classList.add('hidden');
+        workspaceView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        renderWorkspace();
+      }
+
+      function openLibrary() {
+        updateResumeBanner();
+        workspaceView.classList.add('hidden');
+        libraryView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      backBtn.addEventListener('click', openLibrary);
+      resumeBtn.addEventListener('click', () => openWorkspace(currentExpId));
+
+      // =========================================================
+      // LIBRARY RENDERING, SEARCH & CATEGORY FILTERS
+      // =========================================================
+      function updateResumeBanner() {
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        const computed = state.trials.map(t => exp.compute(t));
+        const cur = state.trials[state.activeIndex] || state.trials[0];
+        const curC = computed[state.activeIndex] || computed[0];
+
+        let summaryVal;
+        if (exp.plotMode === 'curve') {
+          const minY = Math.min(...computed.map(c => c.y));
+          summaryVal = Math.sin(degToRad((60 + minY) / 2)) / Math.sin(degToRad(30));
+        } else {
+          summaryVal = computed.reduce((acc, c) => acc + c.val, 0) / computed.length;
+        }
+
+        resumeTitleEl.textContent = exp.title;
+        resumeStatsEl.textContent = `${state.trials.length} trials · ${exp.metricSymbol} = ${summaryVal.toFixed(exp.decimals)}${exp.unit}`;
+        resumeSubtitleEl.textContent = `Last reading: ${trimZero(cur.a, exp.paramA.decimals)}${exp.paramA.unit} / ${trimZero(cur.b, exp.paramB.decimals)}${exp.paramB.unit} (${curC.val.toFixed(exp.decimals)}${exp.unit})`;
+      }
+
+      function renderLibraryList() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const filtered = EXPERIMENTS.filter(exp => {
+          const matchCat = currentCategory === 'all' || exp.category === currentCategory;
+          const matchQ = !q ||
+            exp.title.toLowerCase().includes(q) ||
+            exp.category.toLowerCase().includes(q) ||
+            exp.formulaShort.toLowerCase().includes(q) ||
+            exp.search.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        visibleCountEl.textContent = `${filtered.length} practical${filtered.length === 1 ? '' : 's'}`;
+        emptySearchState.classList.toggle('hidden', filtered.length > 0);
+
+        practicalsList.innerHTML = filtered.map(exp => `
+          <button type="button" data-open-exp="${exp.id}" class="w-full text-left practical-card rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start justify-between gap-gutter-md w-full">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <div class="w-10 h-10 rounded-md ${exp.iconBg} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">${exp.icon}</span>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate">${exp.title}</h3>
+                  <p class="font-mono text-mono-sm text-light-primary dark:text-dark-primary truncate">${exp.formulaShort}</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary shrink-0">arrow_forward</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${exp.description}</p>
+          </button>
+        `).join('');
+
+        practicalsList.querySelectorAll('[data-open-exp]').forEach(btn => {
+          btn.addEventListener('click', () => openWorkspace(btn.dataset.openExp));
+        });
+      }
+
+      searchInput.addEventListener('input', renderLibraryList);
+
+      catChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          currentCategory = chip.dataset.cat;
+          catChips.forEach(c => {
+            const active = c.dataset.cat === currentCategory;
+            c.className = active
+              ? 'cat-chip min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md shrink-0 transition-colors'
+              : 'cat-chip min-h-[36px] px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md shrink-0 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low transition-colors';
+          });
+          renderLibraryList();
+        });
+      });
+
+      // =========================================================
+      // SVG COORDINATE HELPERS & WORKSPACE RENDERING
+      // =========================================================
+      const toSvgX = (val, exp) => {
+        const minX = exp.minX || 0;
+        return X0 + ((val - minX) / (exp.maxX - minX)) * (X1 - X0);
+      };
+      const toSvgY = (val, exp) => {
+        const minY = exp.minY || 0;
+        return Y0 - ((val - minY) / (exp.maxY - minY)) * (Y0 - Y1);
+      };
+      const fromSvgX = (x, exp) => {
+        const minX = exp.minX || 0;
+        return clamp(minX + ((x - X0) / (X1 - X0)) * (exp.maxX - minX), minX + 0.001, exp.maxX);
+      };
+      const fromSvgY = (y, exp) => {
+        const minY = exp.minY || 0;
+        return clamp(minY + ((Y0 - y) / (Y0 - Y1)) * (exp.maxY - minY), minY + 0.001, exp.maxY);
+      };
+
+      function buildGridForExp(exp) {
+        gridEl.innerHTML = '';
+        ticksEl.innerHTML = '';
+        exp.xTicks.forEach(v => {
+          const gx = toSvgX(v, exp);
+          gridEl.innerHTML += `<line x1="${gx}" y1="${Y1}" x2="${gx}" y2="${Y0}" />`;
+          ticksEl.innerHTML += `<text x="${gx}" y="${Y0 + 13}" text-anchor="middle">${trimZero(v, 2)}</text>`;
+        });
+        exp.yTicks.forEach(v => {
+          const gy = toSvgY(v, exp);
+          gridEl.innerHTML += `<line x1="${X0}" y1="${gy}" x2="${X1}" y2="${gy}" />`;
+          ticksEl.innerHTML += `<text x="${X0 - 6}" y="${gy + 3}" text-anchor="end">${trimZero(v, 2)}</text>`;
+        });
+      }
+
+      function renderWorkspace() {
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        if (state.activeIndex >= state.trials.length) {
+          state.activeIndex = Math.max(0, state.trials.length - 1);
+        }
+        const isDark = document.documentElement.classList.contains('dark');
+        const refVal = parseFloat(refSelect.value) || exp.references[0].value;
+        state.refValue = refVal;
+
+        let sumVal = 0;
+        let sumXY = 0;
+        let sumXX = 0;
+        const computed = [];
+
+        obsBody.innerHTML = '';
+        pointsGroup.innerHTML = '';
+
+        state.trials.forEach((t, idx) => {
+          const c = exp.compute(t);
+          sumVal += c.val;
+          sumXY += c.x * c.y;
+          sumXX += c.x * c.x;
+          computed.push({ ...c, idx });
+
+          const isActive = idx === state.activeIndex;
+          const tr = document.createElement('tr');
+          tr.className = isActive
+            ? 'bg-light-secondary-container/40 dark:bg-dark-secondary-container/40 cursor-pointer'
+            : 'hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low cursor-pointer transition-colors duration-state-change';
+
+          const deleteBtnHtml = state.trials.length > 1
+            ? `<button type="button" data-del-idx="${idx}" aria-label="Remove trial ${idx + 1}" class="inline-flex items-center justify-center w-7 h-7 rounded-md text-light-outline dark:text-dark-outline hover:text-light-error dark:hover:text-dark-error hover:bg-light-error-container/50 dark:hover:bg-dark-error-container/40 transition-colors"><span class="material-symbols-outlined text-[16px]">close</span></button>`
+            : '';
+
+          tr.innerHTML = `
+            <td class="px-2.5 py-2.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${idx + 1}</td>
+            <td class="px-2.5 py-2.5 font-mono text-mono-md tabular-nums">${trimZero(t.a, exp.paramA.decimals)}${exp.paramA.unit === '°' ? '°' : ''}</td>
+            <td class="px-2.5 py-2.5 font-mono text-mono-md tabular-nums">${trimZero(t.b, exp.paramB.decimals)}${exp.paramB.unit === '°' ? '°' : ''}</td>
+            <td class="px-2.5 py-2.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${c.y.toFixed(exp.maxY >= 100 ? 0 : 3)}</td>
+            <td class="px-2.5 py-2.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${c.x.toFixed(exp.maxX >= 10 ? 1 : 3)}</td>
+            <td class="px-2.5 py-2.5 font-mono text-mono-md text-right tabular-nums ${isActive ? 'text-light-primary dark:text-dark-primary font-semibold' : 'text-light-secondary dark:text-dark-secondary'}">${c.val.toFixed(exp.decimals)}</td>
+            <td class="px-1.5 py-2 text-center">${deleteBtnHtml}</td>
+          `;
+
+          tr.addEventListener('click', e => {
+            const delBtn = e.target.closest('[data-del-idx]');
+            if (delBtn) {
+              e.stopPropagation();
+              const dIdx = parseInt(delBtn.dataset.delIdx, 10);
+              if (state.trials.length > 1) {
+                state.trials.splice(dIdx, 1);
+                state.activeIndex = Math.min(state.activeIndex, state.trials.length - 1);
+                renderWorkspace();
+              }
+              return;
+            }
+            state.activeIndex = idx;
+            renderWorkspace();
+          });
+          obsBody.appendChild(tr);
+
+          const cx = clamp(toSvgX(c.x, exp), X0, X1);
+          const cy = clamp(toSvgY(c.y, exp), Y1, Y0);
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', cx);
+          circle.setAttribute('cy', cy);
+          circle.setAttribute('r', isActive ? '7' : '5');
+          circle.setAttribute('fill', isActive ? '#D97707' : (isDark ? '#B8C4FF' : '#00288E'));
+          circle.setAttribute('stroke', isDark ? '#1A1B22' : '#FFFFFF');
+          circle.setAttribute('stroke-width', '2');
+          circle.classList.add('draggable-point');
+          circle.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            state.activeIndex = idx;
+            draggingIndex = idx;
+            try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
+            renderWorkspace();
+          });
+          pointsGroup.appendChild(circle);
+        });
+
+        // Sync Quick Entry Box
+        renderQuickEntryTable(exp, state, computed);
+
+        // Statistics & Fit Lines
+        if (exp.plotMode === 'curve') {
+          bestFitLine.classList.add('hidden');
+          curveFitPath.classList.remove('hidden');
+
+          const sorted = [...computed].sort((p, q) => p.x - q.x);
+          let pathD = '';
+          sorted.forEach((pt, i) => {
+            const px = clamp(toSvgX(pt.x, exp), X0, X1);
+            const py = clamp(toSvgY(pt.y, exp), Y1, Y0);
+            pathD += (i === 0 ? `M ${px} ${py}` : ` L ${px} ${py}`);
+          });
+          curveFitPath.setAttribute('d', pathD);
+
+          let minC = computed[0];
+          computed.forEach(c => { if (c.y < minC.y) minC = c; });
+          const minDelta = minC.y;
+          const nFromDm = Math.sin(degToRad((60 + minDelta) / 2)) / Math.sin(degToRad(30));
+          const pctErr = ((nFromDm - refVal) / refVal) * 100;
+          const absErr = Math.abs(nFromDm - refVal);
+
+          const idealDm = 2 * radToDeg(Math.asin(clamp(refVal * 0.5, 0.05, 0.99))) - 60;
+          const idealY = clamp(toSvgY(idealDm, exp), Y1, Y0);
+          idealLine.setAttribute('x1', X0);
+          idealLine.setAttribute('y1', idealY);
+          idealLine.setAttribute('x2', X1);
+          idealLine.setAttribute('y2', idealY);
+
+          const meanVal = sumVal / computed.length;
+          const stdDev = Math.sqrt(computed.reduce((acc, c) => acc + (c.val - meanVal) ** 2, 0) / computed.length);
+
+          let maxDiff = 0;
+          let maxIdx = 0;
+          let maxSigned = 0;
+          computed.forEach(c => {
+            const diff = c.y - minDelta;
+            if (Math.abs(diff) >= maxDiff) {
+              maxDiff = Math.abs(diff);
+              maxSigned = diff;
+              maxIdx = c.idx;
+            }
+          });
+
+          meanNEl.textContent = `${nFromDm.toFixed(exp.decimals)}${exp.unit}`;
+          slopeEl.textContent = `${minDelta.toFixed(1)}°`;
+          errorBadgeEl.textContent = `${pctErr >= 0 ? '+' : ''}${pctErr.toFixed(1)}% vs ${refVal.toFixed(2)}`;
+          analysisSlopeEl.textContent = `${minDelta.toFixed(1)}°`;
+          analysisR2El.textContent = `at i = ${trimZero(state.trials[minC.idx].a, 1)}°`;
+          analysisPctErrorEl.textContent = `${pctErr >= 0 ? '+' : ''}${pctErr.toFixed(2)}%`;
+          analysisAbsErrorEl.textContent = `Δ${exp.metricSymbol} = ${absErr.toFixed(exp.decimals)}`;
+          analysisStdDevEl.textContent = `±${stdDev.toFixed(exp.decimals)}`;
+          analysisOutlierEl.textContent = `T${maxIdx + 1} (${maxSigned >= 0 ? '+' : ''}${maxSigned.toFixed(1)}°)`;
+        } else {
+          bestFitLine.classList.remove('hidden');
+          curveFitPath.classList.add('hidden');
+
+          const meanVal = sumVal / computed.length;
+          const slopeRaw = sumXX > 0 ? sumXY / sumXX : 1;
+          const slopeMetric = exp.slopeToMetric(slopeRaw);
+          const pctErr = ((slopeMetric - refVal) / refVal) * 100;
+          const absErr = Math.abs(slopeMetric - refVal);
+
+          const meanY = computed.reduce((a, c) => a + c.y, 0) / computed.length;
+          let ssRes = 0;
+          let ssTot = 0;
+          let sumSqDiff = 0;
+          let maxRes = 0;
+          let maxResIdx = 0;
+          let maxResSigned = 0;
+
+          computed.forEach(c => {
+            const pred = slopeRaw * c.x;
+            const res = c.y - pred;
+            ssRes += res * res;
+            ssTot += (c.y - meanY) * (c.y - meanY);
+            sumSqDiff += (c.val - meanVal) * (c.val - meanVal);
+            if (Math.abs(res) >= maxRes) {
+              maxRes = Math.abs(res);
+              maxResSigned = res;
+              maxResIdx = c.idx;
+            }
+          });
+
+          const r2 = ssTot > 0 ? Math.max(0, 1 - ssRes / ssTot) : 1;
+          const stdDev = Math.sqrt(sumSqDiff / computed.length);
+
+          meanNEl.textContent = `${meanVal.toFixed(exp.decimals)}${exp.unit}`;
+          slopeEl.textContent = `${slopeMetric.toFixed(exp.decimals)}${exp.unit}`;
+          errorBadgeEl.textContent = `${pctErr >= 0 ? '+' : ''}${pctErr.toFixed(1)}% vs ${trimZero(refVal, 2)}`;
+
+          analysisSlopeEl.textContent = `${slopeMetric.toFixed(exp.decimals)}${exp.unit}`;
+          analysisR2El.textContent = `R² = ${r2.toFixed(4)}`;
+          analysisPctErrorEl.textContent = `${pctErr >= 0 ? '+' : ''}${pctErr.toFixed(2)}%`;
+          analysisAbsErrorEl.textContent = `Δ${exp.metricSymbol} = ${absErr.toFixed(exp.decimals)}${exp.unit}`;
+          analysisStdDevEl.textContent = `±${stdDev.toFixed(exp.decimals)}${exp.unit}`;
+          analysisOutlierEl.textContent = `T${maxResIdx + 1} (${maxResSigned >= 0 ? '+' : ''}${maxResSigned.toFixed(exp.maxY >= 100 ? 1 : 3)})`;
+
+          const endX = Math.min(exp.maxX, exp.maxY / Math.max(0.0001, slopeRaw));
+          const endY = endX * slopeRaw;
+          bestFitLine.setAttribute('x1', X0);
+          bestFitLine.setAttribute('y1', Y0);
+          bestFitLine.setAttribute('x2', toSvgX(endX, exp));
+          bestFitLine.setAttribute('y2', toSvgY(endY, exp));
+
+          const idealSlope = exp.metricToSlope(refVal);
+          const idealEndX = Math.min(exp.maxX, exp.maxY / Math.max(0.0001, idealSlope));
+          idealLine.setAttribute('x1', X0);
+          idealLine.setAttribute('y1', Y0);
+          idealLine.setAttribute('x2', toSvgX(idealEndX, exp));
+          idealLine.setAttribute('y2', toSvgY(idealEndX * idealSlope, exp));
+        }
+
+        // Active Trial Readouts & Controls
+        trialCountEl.textContent = `${state.trials.length} trial${state.trials.length === 1 ? '' : 's'}`;
+        const cur = state.trials[state.activeIndex];
+        const curC = computed[state.activeIndex];
+
+        if (document.activeElement !== inputA) inputA.value = cur.a;
+        if (document.activeElement !== inputB) inputB.value = cur.b;
+        sliderA.value = clamp(cur.a, exp.paramA.sliderMin, exp.paramA.sliderMax);
+        sliderB.value = clamp(cur.b, exp.paramB.sliderMin, exp.paramB.sliderMax);
+        sliderAVal.textContent = exp.formatSliderA(cur, curC);
+        sliderBVal.textContent = exp.formatSliderB(cur, curC);
+        formulaEl.textContent = exp.formatFormula(cur, curC);
+        activePointPill.textContent = `T${state.activeIndex + 1}: ${trimZero(cur.a, exp.paramA.decimals)}${exp.paramA.unit} / ${trimZero(cur.b, exp.paramB.decimals)}${exp.paramB.unit}`;
+        activeNPill.textContent = `${exp.metricSymbol} = ${curC.val.toFixed(exp.decimals)}${exp.unit}`;
+      }
+
+      // =========================================================
+      // QUICK 2-COLUMN ENTRY BOX (Enter Angle -> Shows sin i / sin r)
+      // =========================================================
+      function getQuickHeaders(exp) {
+        if (exp.id === 'snell') return { left: 'i° / sin i', right: 'r° / sin r' };
+        if (exp.id === 'prism') return { left: 'i°', right: 'δ°' };
+        if (exp.id === 'pendulum') return { left: 'T (s) / T²', right: 'L (m)' };
+        if (exp.id === 'lens') return { left: 'u (cm) / u·v', right: 'v (cm) / u+v' };
+        return { left: exp.paramA.label, right: exp.paramB.label };
+      }
+
+      function getQuickSubLabels(exp, t, c) {
+        if (exp.id === 'snell') {
+          return { left: `sin i = ${c.y.toFixed(3)}`, right: `sin r = ${c.x.toFixed(3)}` };
+        }
+        if (exp.id === 'prism') {
+          return { left: `i = ${trimZero(t.a, 1)}°`, right: `n = ${c.val.toFixed(3)}` };
+        }
+        if (exp.id === 'pendulum') {
+          return { left: `T² = ${c.y.toFixed(2)} s²`, right: `g = ${c.val.toFixed(2)}` };
+        }
+        if (exp.id === 'lens') {
+          return { left: `u·v = ${c.y.toFixed(0)}`, right: `u+v = ${c.x.toFixed(1)}` };
+        }
+        return {
+          left: `${trimZero(t.a, exp.paramA.decimals)} ${exp.paramA.unit}`.trim(),
+          right: `${trimZero(t.b, exp.paramB.decimals)} ${exp.paramB.unit}`.trim()
+        };
+      }
+
+      function renderQuickEntryTable(exp, state, computed) {
+        const needsRebuild =
+          quickEntryBody.dataset.expId !== exp.id ||
+          quickEntryBody.children.length !== state.trials.length;
+
+        if (needsRebuild) {
+          quickEntryBody.dataset.expId = exp.id;
+          quickEntryBody.innerHTML = state.trials.map((_, idx) => `
+            <tr data-quick-row="${idx}" class="transition-colors duration-state-change">
+              <td class="p-0 border-r-2 border-light-outline dark:border-dark-outline">
+                <div class="flex flex-col items-center justify-center py-1.5 px-2">
+                  <input type="number" inputmode="decimal" step="any" data-quick-idx="${idx}" data-quick-field="a" aria-label="Row ${idx + 1} ${exp.paramA.label}" class="w-full min-h-[34px] bg-transparent border-0 p-0 text-center font-mono text-mono-md font-semibold text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-2 focus:ring-inset focus:ring-light-primary dark:focus:ring-dark-primary rounded-sm">
+                  <span data-quick-sub="a" class="font-mono text-[11px] text-light-primary dark:text-dark-primary tabular-nums mt-0.5"></span>
+                </div>
+              </td>
+              <td class="p-0">
+                <div class="flex flex-col items-center justify-center py-1.5 px-2">
+                  <input type="number" inputmode="decimal" step="any" data-quick-idx="${idx}" data-quick-field="b" aria-label="Row ${idx + 1} ${exp.paramB.label}" class="w-full min-h-[34px] bg-transparent border-0 p-0 text-center font-mono text-mono-md font-semibold text-light-on-surface dark:text-dark-on-surface tabular-nums focus:ring-2 focus:ring-inset focus:ring-light-primary dark:focus:ring-dark-primary rounded-sm">
+                  <span data-quick-sub="b" class="font-mono text-[11px] text-light-secondary dark:text-dark-secondary tabular-nums mt-0.5"></span>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        }
+
+        computed.forEach((c, idx) => {
+          const row = quickEntryBody.children[idx];
+          if (!row) return;
+          const t = state.trials[idx];
+          const isActive = idx === state.activeIndex;
+          row.className = isActive
+            ? 'bg-light-secondary-container/35 dark:bg-dark-secondary-container/35 transition-colors duration-state-change'
+            : 'transition-colors duration-state-change';
+
+          const aInput = row.querySelector('input[data-quick-field="a"]');
+          const bInput = row.querySelector('input[data-quick-field="b"]');
+          const aSub = row.querySelector('span[data-quick-sub="a"]');
+          const bSub = row.querySelector('span[data-quick-sub="b"]');
+          const subs = getQuickSubLabels(exp, t, c);
+
+          if (aInput && document.activeElement !== aInput) {
+            aInput.value = trimZero(t.a, exp.paramA.decimals);
+          }
+          if (bInput && document.activeElement !== bInput) {
+            bInput.value = trimZero(t.b, exp.paramB.decimals);
+          }
+          if (aSub) aSub.textContent = subs.left;
+          if (bSub) bSub.textContent = subs.right;
+        });
+      }
+
+      quickEntryBody.addEventListener('focusin', e => {
+        const input = e.target.closest('input[data-quick-idx]');
+        if (!input) return;
+        const idx = parseInt(input.dataset.quickIdx, 10);
+        const state = expState[currentExpId];
+        if (!Number.isNaN(idx) && state.activeIndex !== idx) {
+          state.activeIndex = idx;
+          renderWorkspace();
+        }
+      });
+
+      quickEntryBody.addEventListener('input', e => {
+        const input = e.target.closest('input[data-quick-idx]');
+        if (!input) return;
+        const idx = parseInt(input.dataset.quickIdx, 10);
+        const field = input.dataset.quickField;
+        const num = parseFloat(input.value);
+        if (Number.isNaN(idx) || Number.isNaN(num) || num <= 0) return;
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        state.activeIndex = idx;
+        if (field === 'a') state.trials[idx].a = Math.min(num, exp.paramA.max);
+        if (field === 'b') state.trials[idx].b = Math.min(num, exp.paramB.max);
+        renderWorkspace();
+      });
+
+      quickEntryBody.addEventListener('focusout', e => {
+        const input = e.target.closest('input[data-quick-idx]');
+        if (!input) return;
+        const idx = parseInt(input.dataset.quickIdx, 10);
+        const field = input.dataset.quickField;
+        const num = parseFloat(input.value);
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        if (!Number.isNaN(idx) && !Number.isNaN(num) && num > 0) {
+          if (field === 'a') state.trials[idx].a = clamp(num, exp.paramA.min, exp.paramA.max);
+          if (field === 'b') state.trials[idx].b = clamp(num, exp.paramB.min, exp.paramB.max);
+        }
+        renderWorkspace();
+      });
+
+      quickAddRowBtn.addEventListener('click', () => {
+        document.getElementById('add-reading-btn').click();
+        const lastRow = quickEntryBody.lastElementChild;
+        const firstInput = lastRow && lastRow.querySelector('input[data-quick-field="a"]');
+        if (firstInput) firstInput.focus();
+      });
+
+      function updateActive(field, val, shouldClamp = true) {
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        const num = parseFloat(val);
+        if (Number.isNaN(num) || num <= 0) return;
+        if (field === 'a') {
+          state.trials[state.activeIndex].a = shouldClamp
+            ? clamp(num, exp.paramA.min, exp.paramA.max)
+            : Math.min(num, exp.paramA.max);
+        }
+        if (field === 'b') {
+          state.trials[state.activeIndex].b = shouldClamp
+            ? clamp(num, exp.paramB.min, exp.paramB.max)
+            : Math.min(num, exp.paramB.max);
+        }
+        renderWorkspace();
+      }
+
+      inputA.addEventListener('input', e => updateActive('a', e.target.value, false));
+      inputB.addEventListener('input', e => updateActive('b', e.target.value, false));
+      inputA.addEventListener('blur', () => {
+        updateActive('a', inputA.value, true);
+        inputA.value = expState[currentExpId].trials[expState[currentExpId].activeIndex].a;
+      });
+      inputB.addEventListener('blur', () => {
+        updateActive('b', inputB.value, true);
+        inputB.value = expState[currentExpId].trials[expState[currentExpId].activeIndex].b;
+      });
+      sliderA.addEventListener('input', e => updateActive('a', e.target.value, true));
+      sliderB.addEventListener('input', e => updateActive('b', e.target.value, true));
+      refSelect.addEventListener('change', renderWorkspace);
+
+      // Smooth pointer dragging handled on the parent SVG so re-rendering points never drops capture
+      svgEl.addEventListener('pointermove', e => {
+        if (draggingIndex === null) return;
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        const rect = svgEl.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * 320;
+        const svgY = ((e.clientY - rect.top) / rect.height) * 240;
+        const plotX = fromSvgX(svgX, exp);
+        const plotY = fromSvgY(svgY, exp);
+        const updated = exp.fromPlot(plotX, plotY);
+        state.trials[draggingIndex].a = updated.a;
+        state.trials[draggingIndex].b = updated.b;
+        renderWorkspace();
+      });
+
+      svgEl.addEventListener('pointerup', () => { draggingIndex = null; });
+      svgEl.addEventListener('pointercancel', () => { draggingIndex = null; });
+
+      document.getElementById('add-reading-btn').addEventListener('click', () => {
+        const exp = getExp(currentExpId);
+        const state = expState[currentExpId];
+        const last = state.trials[state.trials.length - 1];
+        const refVal = parseFloat(refSelect.value) || exp.references[0].value;
+        state.trials.push(exp.nextTrial(last, refVal));
+        state.activeIndex = state.trials.length - 1;
+        renderWorkspace();
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', () => {
+        const exp = getExp(currentExpId);
+        expState[currentExpId].trials = exp.defaultTrials.map(t => ({ ...t }));
+        expState[currentExpId].activeIndex = exp.defaultActive;
+        renderWorkspace();
+      });
+
+      // Handmade Graph Overlay Controls
+      const overlayLayer = document.getElementById('handmade-overlay-layer');
+      const overlayControls = document.getElementById('overlay-controls');
+      const toggleOverlayBtn = document.getElementById('toggle-overlay-btn');
+      const toggleOverlayLabel = document.getElementById('toggle-overlay-label');
+      const opacitySlider = document.getElementById('opacity-slider');
+      const opacityReadout = document.getElementById('opacity-readout');
+      const photoInput = document.getElementById('photo-upload-input');
+      const photoImg = document.getElementById('handmade-photo-img');
+      const sampleSvg = document.getElementById('sample-handmade-svg');
+
+      let overlayVisible = false;
+      function syncOverlay() {
+        overlayLayer.classList.toggle('hidden', !overlayVisible);
+        overlayControls.classList.toggle('hidden', !overlayVisible);
+        toggleOverlayBtn.setAttribute('aria-pressed', String(overlayVisible));
+        toggleOverlayLabel.textContent = overlayVisible ? 'Hide' : 'Show';
+        overlayLayer.style.opacity = String(parseInt(opacitySlider.value, 10) / 100);
+      }
+
+      toggleOverlayBtn.addEventListener('click', () => {
+        overlayVisible = !overlayVisible;
+        syncOverlay();
+      });
+
+      opacitySlider.addEventListener('input', () => {
+        opacityReadout.textContent = `${opacitySlider.value}%`;
+        overlayLayer.style.opacity = String(parseInt(opacitySlider.value, 10) / 100);
+      });
+
+      photoInput.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        photoImg.src = url;
+        photoImg.classList.remove('hidden');
+        sampleSvg.classList.add('hidden');
+        overlayVisible = true;
+        syncOverlay();
+      });
+
+      document.getElementById('use-sample-btn').addEventListener('click', () => {
+        photoImg.classList.add('hidden');
+        sampleSvg.classList.remove('hidden');
+        overlayVisible = true;
+        syncOverlay();
+      });
+
+      // Initial Load: Open Library First
+      updateResumeBanner();
+      renderLibraryList();
+    })();
+  </script>
+  <!-- === WATERMARK + INTERACTIVE VIVA PREP MODULE (English) === -->
+<style>
+  #lp-watermark {
+    position: fixed;
+    bottom: 10px;
+    left: 12px;
+    z-index: 9990;
+    font-family: system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #f8fafc;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+    letter-spacing: 0.3px;
+  }
+  #lp-viva-btn {
+    position: fixed;
+    bottom: 18px;
+    right: 14px;
+    z-index: 9995;
+    background: #1e40af;
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-family: system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(30, 64, 175, 0.4);
+    cursor: pointer;
+  }
+  #lp-viva-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: system-ui, sans-serif;
+  }
+  #lp-viva-box {
+    background: #ffffff;
+    color: #0f172a;
+    width: 100%;
+    max-width: 440px;
+    max-height: 82vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .dark #lp-viva-box {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+  .lp-exp-card {
+    width: 100%;
+    text-align: left;
+    background: rgba(148, 163, 184, 0.12);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    color: inherit;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lp-exp-title { font-weight: 700; font-size: 14px; }
+  .lp-exp-sub { font-size: 11.5px; opacity: 0.72; margin-top: 2px; }
+  .lp-viva-item {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 10px 0;
+  }
+  .lp-viva-q { font-weight: 700; font-size: 13.5px; margin-bottom: 4px; }
+  .lp-viva-a { font-size: 12.5px; opacity: 0.85; line-height: 1.45; }
+  #lp-viva-back {
+    background: rgba(148, 163, 184, 0.18);
+    border: none;
+    color: inherit;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+</style>
+
+
+
+<button id="lp-viva-btn" onclick="lpOpenVivaModal()">📖 Viva Prep</button>
+
+<div id="lp-viva-modal" onclick="if(event.target===this)lpCloseVivaModal()">
+  <div id="lp-viva-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 id="lp-viva-heading" style="margin:0; font-size:16px; font-weight:700;">Physics Practical Viva Prep</h3>
+      <button onclick="lpCloseVivaModal()" style="background:none; border:none; font-size:20px; color:inherit; cursor:pointer;">✕</button>
+    </div>
+
+    <!-- Experiment Menu -->
+    <div id="lp-viva-menu">
+      <button class="lp-exp-card" onclick="lpOpenVivaExp('slab')">
+        <div>
+          <div class="lp-exp-title">Snell's Glass Slab</div>
+          <div class="lp-exp-sub">6 Important Viva Questions</div>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="lp-exp-card" onclick="lpOpenVivaExp('prism')">
+        <div>
+          <div class="lp-exp-title">Glass Prism Deviation</div>
+          <div class="lp-exp-sub">6 Important Viva Questions</div>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="lp-exp-card" onclick="lpOpenVivaExp('ohm')">
+        <div>
+          <div class="lp-exp-title">Ohm's Law</div>
+          <div class="lp-exp-sub">6 Important Viva Questions</div>
+        </div>
+        <span>→</span>
+      </button>
+      <button class="lp-exp-card" onclick="lpOpenVivaExp('pendulum')">
+        <div>
+          <div class="lp-exp-title">Simple Pendulum</div>
+          <div class="lp-exp-sub">6 Important Viva Questions</div>
+        </div>
+        <span>→</span>
+      </button>
+    </div>
+
+    <!-- Questions View -->
+    <div id="lp-viva-detail" style="display:none;">
+      <button id="lp-viva-back" onclick="lpShowVivaMenu()">← Back to Experiments</button>
+      <div id="lp-viva-list"></div>
+    </div>
+
+    <div style="margin-top:12px; text-align:center; font-size:11px; opacity:0.65;">
+      LabPlot • Created by Invictus
+    </div>
+  </div>
+</div>
+
+<script>
+  var lpVivaData = {
+    slab: {
+      title: "Snell's Glass Slab — Viva",
+      items: [
+        { q: "1. State Snell's Law of Refraction.", a: "The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media: n = sin(i) / sin(r)." },
+        { q: "2. What is the refractive index of standard crown glass?", a: "Approximately 1.5 (typically between 1.48 and 1.52)." },
+        { q: "3. What is lateral displacement?", a: "The perpendicular distance between the original path of the incident ray and the emergent ray coming out of the glass slab." },
+        { q: "4. What factors affect lateral displacement?", a: "Thickness of the glass slab, angle of incidence (i), and refractive index (n) of the glass." },
+        { q: "5. Why is the emergent ray parallel to the incident ray?", a: "Because opposite faces of the slab are parallel, so bending at the air-glass face is exactly reversed at the glass-air face (i = e)." },
+        { q: "6. What does the slope of a sin(i) vs sin(r) graph give?", a: "The slope Δ(sin i) / Δ(sin r) directly gives the refractive index (n) of the glass." }
+      ]
+    },
+    prism: {
+      title: "Glass Prism — Viva",
+      items: [
+        { q: "1. What is the angle of deviation (δ)?", a: "The angle between the direction of the incident ray and the emergent ray passing through a prism." },
+        { q: "2. What is the condition for Minimum Deviation (δm)?", a: "Angle of incidence equals angle of emergence (i = e), and the refracted ray inside the prism is parallel to its base." },
+        { q: "3. Write the prism formula for refractive index.", a: "n = sin((A + δm) / 2) / sin(A / 2), where A is the angle of the prism (usually 60°)." },
+        { q: "4. Which colour deviates the most and which the least?", a: "Violet deviates the most (shortest wavelength) and red deviates the least (longest wavelength)." },
+        { q: "5. What is the shape of the δ vs i graph?", a: "A U-shaped (asymmetric parabolic) curve whose lowest point gives the angle of minimum deviation (δm)." },
+        { q: "6. Does angle of deviation depend on the material of the prism?", a: "Yes. Higher refractive index (like flint glass) produces a larger angle of deviation." }
+      ]
+    },
+    ohm: {
+      title: "Ohm's Law — Viva",
+      items: [
+        { q: "1. State Ohm's Law.", a: "At constant physical conditions like temperature, current (I) through a conductor is directly proportional to potential difference (V): V = IR." },
+        { q: "2. What is the SI unit of resistance?", a: "Ohm (Ω), where 1 Ω = 1 Volt / 1 Ampere." },
+        { q: "3. Why is an ammeter connected in series?", a: "An ammeter has very low resistance, so connecting it in series measures total circuit current without significantly changing it." },
+        { q: "4. Why is a voltmeter connected in parallel?", a: "A voltmeter has very high resistance, so connecting it in parallel measures voltage across a component without drawing current." },
+        { q: "5. What does the slope of a V vs I graph represent?", a: "The slope (ΔV / ΔI) gives the resistance (R) of the wire." },
+        { q: "6. Why should current not be passed for a long time?", a: "Continuous current heats the wire, which increases its resistance and violates Ohm's Law." }
+      ]
+    },
+    pendulum: {
+      title: "Simple Pendulum — Viva",
+      items: [
+        { q: "1. Write the formula for the time period of a simple pendulum.", a: "T = 2π√(L / g), where L is effective length and g is acceleration due to gravity." },
+        { q: "2. What is effective length (L)?", a: "The distance from the point of suspension to the center of gravity (center) of the metallic bob." },
+        { q: "3. Does time period depend on the mass of the bob?", a: "No. It depends only on effective length (L) and gravity (g), not on mass or material." },
+        { q: "4. Why should the amplitude be kept small?", a: "For small angles (less than 10°), sin(θ) ≈ θ, which ensures Simple Harmonic Motion (SHM)." },
+        { q: "5. What is a second's pendulum?", a: "A simple pendulum whose time period is exactly 2 seconds (effective length ≈ 1 meter)." },
+        { q: "6. What is the shape of the L vs T² graph?", a: "A straight line passing through the origin, since L is directly proportional to T²." }
+      ]
+    }
+  };
+
+  function lpOpenVivaModal() {
+    lpShowVivaMenu();
+    document.getElementById('lp-viva-modal').style.display = 'flex';
+  }
+  function lpCloseVivaModal() {
+    document.getElementById('lp-viva-modal').style.display = 'none';
+  }
+  function lpShowVivaMenu() {
+    document.getElementById('lp-viva-heading').textContent = 'Physics Practical Viva Prep';
+    document.getElementById('lp-viva-menu').style.display = 'block';
+    document.getElementById('lp-viva-detail').style.display = 'none';
+  }
+  function lpOpenVivaExp(key) {
+    var data = lpVivaData[key];
+    if (!data) return;
+    document.getElementById('lp-viva-heading').textContent = data.title;
+    var html = '';
+    for (var i = 0; i < data.items.length; i++) {
+      html += '<div class="lp-viva-item"><div class="lp-viva-q">' + data.items[i].q + '</div><div class="lp-viva-a">' + data.items[i].a + '</div></div>';
+    }
+    document.getElementById('lp-viva-list').innerHTML = html;
+    document.getElementById('lp-viva-menu').style.display = 'none';
+    document.getElementById('lp-viva-detail').style.display = 'block';
+  }
+</script>
+<!-- === END MODULE === -->
+
+</body>
+</html>
